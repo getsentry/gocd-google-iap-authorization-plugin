@@ -1,17 +1,18 @@
-# Intellij files
-.idea/*
-!.idea/copyright
+# local environment:
+.env
+mise.local.toml
+mise.local.lock
+
+# IntelliJ files
+.idea/
+*.iml
 
 # gradle's output dir
 build/
 out/
-*.iml
 
 # the gradle temp dir
 .gradle
-
-# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
-!gradle-wrapper.jar
 
 classes/
 src/main/resources-generated/

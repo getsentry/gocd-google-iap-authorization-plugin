@@ -5,9 +5,13 @@ updates:
   schedule:
     interval: weekly
     day: friday
+  cooldown:
+    default-days: 7
 - package-ecosystem: gradle
   directory: "/"
   schedule:
     interval: weekly
     day: friday
   open-pull-requests-limit: 99
+  cooldown:
+    default-days: 7

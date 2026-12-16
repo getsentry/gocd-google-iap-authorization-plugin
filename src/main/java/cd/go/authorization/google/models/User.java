@@ -16,7 +16,6 @@
 
 package cd.go.authorization.google.models;
 
-import cd.go.authorization.google.GoogleUser;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 

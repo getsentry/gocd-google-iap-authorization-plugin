@@ -7,19 +7,31 @@ on:
         description: Version to release (v1.0.0)
         required: true
 
+permissions: {}
+
 jobs:
   release:
     name: "Release"
 
     runs-on: "ubuntu-latest"
 
+    permissions:
+      contents: write # create the GitHub release and upload the jar
+
     steps:
-      - uses: actions/checkout@v3
-      - uses: gradle/gradle-build-action@v2
-      - run: gradle clean test
-      - run: gradle clean assemble -Dorg.gradle.project.version="${{ github.event.inputs.version }}"
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: 2026.12.5
+          cache: false
+      - run: mise run test
+      - run: gradle clean assemble -Dorg.gradle.project.version="$VERSION"
+        env:
+          VERSION: ${{ github.event.inputs.version }}
       - name: "Create release"
-        uses: "actions/github-script@v6"
+        uses: "actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410" # v6.4.1
         env:
           VERSION: ${{ github.event.inputs.version }}
         with:
@@ -35,6 +47,7 @@ jobs:
                 prerelease: false,
                 repo: context.repo.repo,
                 tag_name: process.env.VERSION,
+                target_commitish: context.sha,
               });
               await github.rest.repos.uploadReleaseAsset({
                 owner: context.repo.owner,

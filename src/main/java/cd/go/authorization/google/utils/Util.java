@@ -22,12 +22,7 @@ import com.google.gson.GsonBuilder;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Properties;
 
 public class Util {
     public static final Gson GSON = new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
@@ -52,31 +47,6 @@ public class Util {
             output.write(buffer, 0, bytesRead);
         }
         return output.toByteArray();
-    }
-
-    public static String pluginId() {
-        String s = readResource("/plugin.properties");
-        try {
-            Properties properties = new Properties();
-            properties.load(new StringReader(s));
-            return (String) properties.get("id");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public static List<String> splitIntoLinesAndTrimSpaces(String lines) {
-        if (isBlank(lines)) {
-            return Collections.emptyList();
-        }
-        return Arrays.asList(lines.split("\\s*[\r\n]+\\s*"));
-    }
-
-    public static List<String> listFromCommaSeparatedString(String str) {
-        if (isBlank(str)) {
-            return Collections.emptyList();
-        }
-        return Arrays.asList(str.split("\\s*,\\s*"));
     }
 
     public static boolean isBlank(final CharSequence cs) {
