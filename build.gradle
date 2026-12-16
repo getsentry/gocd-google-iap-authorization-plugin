@@ -31,7 +31,6 @@ project.ext.pluginDesc = [
 
 repositories {
     mavenCentral()
-    mavenLocal()
 }
 
 java {
@@ -43,24 +42,15 @@ dependencies {
     compileOnly group: 'cd.go.plugin', name: 'go-plugin-api', version: project.pluginDesc.goCdVersion
     implementation group: 'com.google.code.gson', name: 'gson', version: '2.10.1'
     implementation group: 'com.google.auth', name: 'google-auth-library-oauth2-http', version: '1.16.0'
-    implementation group: 'com.squareup.okhttp3', name: 'okhttp', version: '4.9.3'
 
     testImplementation group: 'cd.go.plugin', name: 'go-plugin-api', version: project.pluginDesc.goCdVersion
     testImplementation group: 'org.mockito', name: 'mockito-core', version: '5.25.0'
     testImplementation group: 'org.hamcrest', name: 'hamcrest-library', version: '2.2'
     testImplementation group: 'org.skyscreamer', name: 'jsonassert', version: '1.5.1'
-    testImplementation group: 'com.squareup.okhttp3', name: 'mockwebserver', version: '4.10.0'
 
     testImplementation platform('org.junit:junit-bom:5.9.2')
     testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api'
-    testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-params'
     testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine'
-}
-
-configurations.all {
-    resolutionStrategy.dependencySubstitution {
-        substitute module("junit:junit") using module("io.quarkus:quarkus-junit4-mock:2.16.1.Final") because "We don't want JUnit 4; but is an unneeded transitive of mockwebserver."
-    }
 }
 
 test {

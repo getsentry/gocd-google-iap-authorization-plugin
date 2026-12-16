@@ -16,7 +16,6 @@
 
 package cd.go.authorization.google.models;
 
-import cd.go.authorization.google.GoogleUser;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
 
