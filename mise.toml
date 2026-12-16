@@ -1,0 +1,19 @@
+min_version = "2026.12.5"
+
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+gradle = "8.13.0"
+java = "temurin-21.0.6+7.0.LTS"
+
+[tasks.setup]
+description = "Install the pinned JDK and Gradle"
+
+[tasks.test]
+description = "Run the unit tests"
+run = ["gradle test"]
+
+[tasks.build]
+description = "Run the tests and build the plugin jar in build/libs/"
+run = ["gradle clean test assemble"]
